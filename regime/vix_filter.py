@@ -2,11 +2,14 @@
 import yfinance as yf
 
 def get_vix_regime():
-    vix = yf.download("^VIX", period="1y")["Close"]
-    current = vix.iloc[-1]
-    if current < 18:
-        return "LOW_VOL"      # Green light for long momentum
-    elif current > 30:
-        return "HIGH_VOL"     # Only mean reversion or cash
-    else:
-        return "NORMAL"
+    try:
+        data = yf.download("^VIX", period="6mo", progress=False, auto_adjust=False, threads=False)
+        current_vix = data["Close"].iloc[-1].item()  # <-- fixed deprecation
+        if current_vix < 18:
+            return "LOW_VOL"
+        elif current_vix > 30:
+            return "HIGH_VOL"
+        else:
+            return "NEUTRAL"
+    except:
+        return "NEUTRAL"

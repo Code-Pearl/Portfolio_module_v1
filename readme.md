@@ -36,3 +36,31 @@ portfolio_system/
 │   ├── __init__.py
 │   └── vix_filter.py
 └── run_backtest.py
+
+# 3.12.25 v_2
+textMODULAR/
+├── data_manager.py
+├── run_master.py
+├── data_cache/
+├── regime/
+│   ├── __init__.py          ← YOU JUST CREATED THIS
+│   └── vix_filter.py
+└── strategies/
+    ├── __init__.py          ← AND THIS ONE
+    ├── weekly_rotation.py
+    └── tlt_tom.py
+
+
+    portfolio_system/
+├── data_manager.py # Downloads + caches data (Parquet + SQLite)
+├── strategies/
+│ ├── init.py
+│ ├── weekly_rotation.py # Your original + low-vol version
+│ └── mean_reversion.py # You can add more later
+├── regime/
+│ ├── init.py
+│ └── vix_filter.py # Turns strategies ON/OFF based on VIX
+├── portfolio/
+│ ├── init.py
+│ └── risk_parity.py # Advanced position sizing
+└── run_backtest.py # Main file — mix and match everything
